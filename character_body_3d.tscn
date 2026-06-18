@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dx3jq2mwao2jc"]
+
+[ext_resource type="Script" uid="uid://cwepknu3dw4q0" path="res://character_body_3d.gd" id="1_0p1ou"]
+[ext_resource type="PackedScene" uid="uid://bu7tcn2sa87jh" path="res://assets/models/Adventure1r.tscn" id="2_k2ou2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h5nd7"]
+radius = 0.2631836
+height = 1.84612
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=233081748]
+script = ExtResource("1_0p1ou")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1735198632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.879944, 0)
+shape = SubResource("CapsuleShape3D_h5nd7")
+
+[node name="Adventurer" parent="." unique_id=1166081574 instance=ExtResource("2_k2ou2")]
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=186351027]
+transform = Transform3D(0.5, -1.6370905e-11, 9.464193e-10, -9.463761e-10, 0.0012328394, 0.49999848, -1.8701485e-11, -0.49999848, 0.0012328394, 0, 1.0905762, 0.044101954)
+
+[node name="RayCast3D2" type="RayCast3D" parent="." unique_id=734120788]
+transform = Transform3D(0.40866297, 0.00071033195, 0.28808692, -0.2880878, 0.0010076317, 0.40866172, -1.8701487e-11, -0.49999848, 0.0012328394, 0, 1.696885, -0.022402048)
+
+[editable path="Adventurer"]

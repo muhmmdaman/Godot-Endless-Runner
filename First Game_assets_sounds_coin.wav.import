@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cep3ubeseyyk2"
+path="res://.godot/imported/First Game_assets_sounds_coin.wav-5e8de104a55d8ec2fd69d6d0620921dd.sample"
+
+[deps]
+
+source_file="res://First Game_assets_sounds_coin.wav"
+dest_files=["res://.godot/imported/First Game_assets_sounds_coin.wav-5e8de104a55d8ec2fd69d6d0620921dd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

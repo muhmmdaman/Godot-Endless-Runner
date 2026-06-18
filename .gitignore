@@ -1,0 +1,18 @@
+# Godot
+.import/
+.godot/
+
+# Exported builds
+build/
+exports/
+
+# Temporary
+*.tmp
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

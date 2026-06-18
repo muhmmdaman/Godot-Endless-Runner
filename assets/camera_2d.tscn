@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ccq0rg2vym70l"]
+
+[ext_resource type="Texture2D" uid="uid://cgdg2s1cdi827" path="res://a/game-restart-button-bit-vector-retro-pixel-illustration-interface-development-app-website-s-style-isolated-background-379515563.PNG" id="1_qocxk"]
+
+[sub_resource type="GDScript" id="GDScript_ynw53"]
+script/source = "extends Camera2D
+
+func _on_button_pressed() -> void:
+	get_tree().reload_current_scene()
+	
+"
+
+[node name="Camera2D" type="Camera2D" unique_id=1638394827]
+script = SubResource("GDScript_ynw53")
+
+[node name="Button" type="Button" parent="." unique_id=349877242]
+offset_left = 346.0
+offset_top = -316.0
+offset_right = 558.0
+offset_bottom = -239.0
+icon = ExtResource("1_qocxk")
+flat = true
+expand_icon = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

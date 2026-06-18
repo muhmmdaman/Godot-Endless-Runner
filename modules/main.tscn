@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://iu4g7wfrly6r"]
+
+[ext_resource type="Script" uid="uid://bxlo0y375ie3y" path="res://Level.gd" id="1_usl37"]
+[ext_resource type="PackedScene" uid="uid://d2mp1iw1c4o4r" path="res://assets/models/road1.tscn" id="2_asq33"]
+[ext_resource type="PackedScene" uid="uid://dsqb0fw2iwobr" path="res://assets/models/road2.tscn" id="3_t81a3"]
+[ext_resource type="PackedScene" uid="uid://ccq0rg2vym70l" path="res://assets/camera_2d.tscn" id="5_dg6sk"]
+[ext_resource type="Script" uid="uid://cc0s63naq28ov" path="res://modules/canvas_layer.gd" id="6_5366f"]
+[ext_resource type="PackedScene" uid="uid://dx3jq2mwao2jc" path="res://character_body_3d.tscn" id="6_wxniu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cjsp3"]
+
+[sub_resource type="Sky" id="Sky_aj7ud"]
+sky_material = SubResource("ProceduralSkyMaterial_cjsp3")
+
+[sub_resource type="Environment" id="Environment_bfegd"]
+background_mode = 2
+sky = SubResource("Sky_aj7ud")
+volumetric_fog_density = 5.0
+
+[node name="main" type="Node3D" unique_id=831546713]
+
+[node name="Level" type="Node3D" parent="." unique_id=2092224067]
+script = ExtResource("1_usl37")
+modules = Array[PackedScene]([ExtResource("3_t81a3"), ExtResource("2_asq33")])
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1698522941]
+transform = Transform3D(0.997411, 0.0388737, -0.0605032, 0.0364716, 0.451666, 0.891442, 0.0619808, -0.89134, 0.449078, 0, 51, 48)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1010976506]
+environment = SubResource("Environment_bfegd")
+
+[node name="CharacterBody3D" parent="." unique_id=947355442 instance=ExtResource("6_wxniu")]
+transform = Transform3D(-0.00257234, 0, 0.0999669, -0.00290983, 0.0999576, -7.48756e-05, -0.0999245, -0.0029108, -0.00257125, 0, 2.013, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1869232]
+transform = Transform3D(-9.99378, -0.34247, 0.0841962, -0.323504, 9.85289, 1.67809, -0.140427, 1.67432, -9.85784, 0.0269862, 2.1358, -2.35552)
+
+[node name="Camera2D" parent="." unique_id=1638394827 instance=ExtResource("5_dg6sk")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=553615985]
+script = ExtResource("6_5366f")
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1750609712]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer" unique_id=2038403763]
+offset_right = 40.0
+offset_bottom = 23.0
